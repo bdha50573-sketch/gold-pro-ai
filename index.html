@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GOLD PRO AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080b10;color:#eee;font-family:Arial,sans-serif}
+header{padding:22px 16px;background:#111722;border-bottom:1px solid #bd963c}
+.logo{color:#e5bd59;font-size:27px;font-weight:bold}
+.sub{color:#999;font-size:12px;margin-top:7px}
+main{max-width:900px;margin:auto;padding:16px}
+.card{background:#121925;border:1px solid #303644;border-radius:13px;padding:17px;margin-bottom:14px}
+h2{font-size:17px;color:#e5bd59;margin:0 0 15px}
+.price{font-size:31px;color:#e5bd59;font-weight:bold}
+.muted{color:#999;font-size:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#0b111b;padding:14px;border-radius:10px}
+.stat b{display:block;font-size:19px;margin-top:8px}
+.green{color:#3ed69a}.red{color:#ff6969}
+select,button{padding:12px;border-radius:8px;border:1px solid #555;background:#182233;color:white;width:100%;font-size:14px}
+button{background:#bd963c;color:#111;font-weight:bold;border:0;cursor:pointer;margin-top:12px}
+.result{text-align:center;font-size:25px;font-weight:bold;padding:15px;color:#e5bd59}
+footer{text-align:center;color:#777;font-size:11px;padding:25px}
+@media(max-width:400px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">GOLD PRO AI</div>
+ <div class="sub">ULTIMATE TRADING INTELLIGENCE</div>
+</header>
+<main>
+ <div class="card">
+  <h2>لوحة تحليل الأسواق</h2>
+  <div class="muted">السوق الرئيسي</div>
+  <div class="price">XAUUSD</div>
+  <div class="muted">الذهب مقابل الدولار الأمريكي</div>
+ </div>
+
+ <div class="grid">
+  <div class="card stat">
+   <span class="muted">السعر التجريبي</span>
+   <b id="price">بيانات غير متصلة</b>
+  </div>
+  <div class="card stat">
+   <span class="muted">حالة السوق</span>
+   <b class="green">انتظار البيانات</b>
+  </div>
+  <div class="card stat">
+   <span class="muted">اتجاه 5 دقائق</span>
+   <b>غير محدد</b>
+  </div>
+  <div class="card stat">
+   <span class="muted">اتجاه الساعة</span>
+   <b>غير محدد</b>
+  </div>
+ </div>
+
+ <div class="card">
+  <h2>محرك التحليل الذكي</h2>
+  <label class="muted">اختر السوق</label>
+  <select id="market">
+   <option>XAUUSD - الذهب</option>
+   <option>BTCUSD - بيتكوين</option>
+   <option>ETHUSD - إيثيريوم</option>
+  </select>
+  <br><br>
+  <label class="muted">الإطار الزمني</label>
+  <select id="timeframe">
+   <option>5 دقائق</option>
+   <option>15 دقيقة</option>
+   <option>ساعة واحدة</option>
+  </select>
+  <button onclick="analyze()">بدء التحليل</button>
+  <div class="result" id="result">WAIT</div>
+  <div class="muted" id="message">بانتظار ربط مصدر بيانات السوق</div>
+ </div>
+
+ <div class="card">
+  <h2>إدارة رأس المال</h2>
+  <div class="muted">رأس المال بالدولار</div>
+  <input id="capital" type="number" value="100"
+   style="width:100%;padding:12px;margin-top:8px;background:#0b111b;color:white;border:1px solid #555;border-radius:8px">
+  <div class="muted" style="margin-top:12px">نسبة المخاطرة</div>
+  <select id="risk">
+   <option value="0.25">0.25%</option>
+   <option value="0.5" selected>0.5%</option>
+   <option value="1">1%</option>
+  </select>
+  <button onclick="calculate()">حساب مبلغ المخاطرة</button>
+  <div id="riskResult" class="result">$0.50</div>
+ </div>
+
+ <div class="card">
+  <h2>سجل الصفقات</h2>
+  <p class="muted">لا توجد صفقات مسجلة حالياً.</p>
+ </div>
+</main>
+<footer>
+GOLD PRO AI © 2026<br>
+منصة تحليل تجريبية - ليست توصية استثمارية
+</footer>
+<script>
+function analyze(){
+ document.getElementById('result').textContent='WAIT';
+ document.getElementById('message').textContent=
+ 'لم يتم ربط بيانات الأسعار بعد. لن نصدر إشارة وهمية.';
+}
+function calculate(){
+ let c=Number(document.getElementById('capital').value);
+ let r=Number(document.getElementById('risk').value);
+ if(c<=0){alert('أدخل رأس مال صحيحاً');return;}
+ document.getElementById('riskResult').textContent=
+ '$'+(c*r/100).toFixed(2);
+}
+</script>
+</body>
+</html>
